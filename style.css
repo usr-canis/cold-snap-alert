@@ -1,32 +1,206 @@
-body {
-    font-family: 'Arial', sans-serif;
-    background-color: #f0f0f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    margin: 0;
+/* Frosty morning outside, green wool inside. The green is the page's original button. */
+:root {
+  --frost: #e8eef2;
+  --panel: #ffffff;
+  --ink: #17273a;
+  --soft: #4b5d70;
+  --rule: #c3ced8;
+  --edge: #74869a;
+  --wool: #2f7d43;
+  --wool-dark: #235f33;
+  --on-wool: #ffffff;
+  --cold: #1f66b0;
+  --cold-fill: #a9cdef;
+  --stitch: #ffffff;
+
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px;
+  --t1: 0.875rem; --t2: 1rem; --t3: 1.25rem; --t4: clamp(2rem, 7vw, 3.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --frost: #0f1a27;
+    --panel: #182636;
+    --ink: #edf3f8;
+    --soft: #b0c0cf;
+    --rule: #33475b;
+    --edge: #8296aa;
+    --wool: #5fb974;
+    --wool-dark: #7acb8d;
+    --on-wool: #0c1f12;
+    --cold: #7fb8ee;
+    --cold-fill: #285686;
+    --stitch: #0f3a1c;
+  }
 }
 
-.container {
-    text-align: center;
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  padding: var(--s3);
+  background: var(--frost);
+  color: var(--ink);
+  font: var(--t2)/1.5 Arial, sans-serif;
 }
+header, main, footer { max-width: 880px; margin-inline: auto; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s1) var(--s3);
+  min-height: 44px;
+}
+.name { font-weight: bold; }
+#where { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+#place-name { overflow-wrap: anywhere; }
+
+h1, h2, h3, legend { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: var(--t4); letter-spacing: -0.02em; }
+h2 { font-size: var(--t3); }
+h3, legend { font-size: var(--t2); font-weight: bold; padding: 0; }
+.note, h2 + p, .setting p, footer { color: var(--soft); font-size: var(--t1); }
+a { color: inherit; }
 
 button {
-    background-color: #4caf50;
-    color: #fff;
-    border: none;
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 4px;
-    margin-top: 20px;
+  min-height: 44px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--wool);
+  border-radius: 6px;
+  background: var(--wool);
+  color: var(--on-wool);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
 }
+button:hover { background: var(--wool-dark); border-color: var(--wool-dark); }
+button:disabled { opacity: 0.6; cursor: default; }
+button.quiet { background: transparent; color: var(--ink); border-color: var(--edge); }
+button.quiet:hover { border-color: var(--ink); background: var(--panel); }
+:focus-visible { outline: 3px solid var(--cold); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: var(--s2); }
 
-button:hover {
-    background-color: #45a049;
+/* The answer */
+#answer { display: grid; gap: var(--s3); padding-block: var(--s4) var(--s5); }
+#sweater { width: 150px; }
+.words { display: grid; gap: var(--s3); justify-items: start; max-width: 36rem; }
+.words p { font-size: var(--t3); line-height: 1.4; text-wrap: pretty; }
+#snap.coming { color: var(--cold); font-weight: bold; }
+#stay-warm { color: var(--wool); font-weight: bold; outline: none; }
+.wool { fill: var(--wool); }
+.rib, .collar { fill: var(--wool-dark); }
+.stitch { fill: none; stroke: var(--stitch); stroke-width: 3; }
+.face circle { fill: var(--stitch); }
+.face path { fill: none; stroke: var(--stitch); stroke-width: 4; stroke-linecap: round; }
+#sweater .asleep, #sweater.off .awake { display: none; }
+#sweater.off .asleep { display: inline; }
+
+/* Choosing a place */
+#picker { display: grid; gap: var(--s3); max-width: 36rem; margin-bottom: var(--s5); }
+#picker label { display: block; font-weight: bold; margin-bottom: var(--s1); }
+#city {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+#results { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
+#results li { border-bottom: 1px solid var(--rule); }
+#results button {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-weight: normal;
+}
+#results button:hover { background: var(--panel); }
+#results span { color: var(--soft); }
+
+#notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--panel);
+}
+#status { flex: 1 1 220px; }
+
+main > #notice { margin-bottom: var(--s4); }
+
+/* The evidence */
+#forecast { display: grid; gap: var(--s5); }
+#forecast section { border-top: 1px solid var(--rule); padding-top: var(--s4); min-width: 0; }
+#chart { margin-block: var(--s2); touch-action: pan-y; }
+#chart svg { display: block; width: 100%; overflow: visible; }
+#chart text { fill: var(--soft); font-size: 13px; }
+#chart .strong { fill: var(--ink); font-weight: bold; }
+#chart .grid { stroke: var(--rule); }
+#chart .temp { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#chart .under { fill: var(--cold-fill); }
+#chart .limit { stroke: var(--cold); stroke-width: 2; stroke-dasharray: 6 5; }
+#chart .cursor { stroke: var(--soft); }
+#chart circle { fill: var(--ink); stroke: var(--frost); stroke-width: 2; }
+#readout { min-height: 1.5em; font-variant-numeric: tabular-nums; }
+
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; width: fit-content; }
+table { width: 100%; max-width: 28rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: var(--s1) var(--s2) var(--s1) 0; text-align: left; border-bottom: 1px solid var(--rule); }
+
+#days { list-style: none; padding: 0; margin-top: var(--s2); }
+#days li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+  gap: 0 var(--s3);
+  padding-block: var(--s2);
+  border-bottom: 1px solid var(--rule);
+}
+#days .day { font-weight: bold; text-transform: capitalize; }
+#days .change { grid-column: 2; color: var(--soft); font-size: var(--t1); }
+#days .change.snap { color: var(--cold); font-weight: bold; }
+.span { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; gap: var(--s2); font-variant-numeric: tabular-nums; }
+.span span:first-child { text-align: right; }
+.track { position: relative; height: 24px; }
+.track i { position: absolute; top: 8px; height: 8px; min-width: 8px; border-radius: 4px; background: var(--edge); }
+.track b { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--cold); }
+
+/* Settings */
+.setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  padding: var(--s3) 0;
+  border: 0;
+}
+.setting > div:first-child { max-width: 32rem; }
+fieldset.setting legend { float: left; }
+.stepper { display: flex; align-items: center; gap: var(--s2); }
+.stepper button { width: 44px; padding: 0; font-size: var(--t3); }
+#line { min-width: 4.5rem; text-align: center; font-size: var(--t3); font-weight: bold; }
+.choice { display: flex; gap: var(--s4); }
+.choice label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; cursor: pointer; }
+.choice input { width: 20px; height: 20px; accent-color: var(--wool); }
+
+footer { display: grid; gap: var(--s1); margin-top: var(--s5); padding-block: var(--s3); border-top: 1px solid var(--rule); }
+
+@media (min-width: 640px) {
+  body { padding-inline: var(--s4); }
+  #answer { grid-template-columns: 200px 1fr; gap: var(--s5); align-items: center; padding-block: var(--s5); }
+  #sweater { width: 200px; }
+  #days li { grid-template-columns: 7rem 1fr 11rem; }
+  #days .change { grid-column: auto; }
 }
